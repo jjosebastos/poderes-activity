@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Superpoderes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+<h1>Ranking de Superpoderes Inúteis</h1>
+
+
+
+<table>
+    <thead>
+    <tr>
+        <th>Nome</th>
+        <th>ID</th>
+        <th>Descrição</th>
+        <th>Nível Inutilidade</th>
+    </tr>
+    </thead>
+    <tbody>
+
+
+    <tr th:each="superpoder : ${superpoderes}">
+
+        <td th:text="${superpoder.id}"></td>
+        <td th:text="${superpoder.nome}"></td>
+        <td th:text="${superpoder.descricao}"></td>
+        <td th:text="${superpoder.nivelInutilidade}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
